@@ -30,7 +30,7 @@ void ImportCATIAImplementation::readFile()
 #ifdef USE_DKOC
 
     //recuperation de la licence du lecteur CATIA
-    OCCTopoDSRead_set_ID_client(DKOC_LICENCE);
+    OCCTopoDSRead_set_ID_client(DKOC_LICENSE);
 
     std::cout<<"Importation du fichier Catia : "<<m_filename<<std::endl;
     int CatalogItem = 0;
