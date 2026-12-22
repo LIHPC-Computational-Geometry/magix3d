@@ -432,8 +432,9 @@ Topo::Edge* ServiceGeomToTopo::getEdge(Geom::Curve* curve)
             // il se peut que ge1 == ge2
             Geom::Vertex* ge1 = vertices.front();
             Geom::Vertex* ge2 = vertices.back();
-
-            edge = new Topo::Edge(m_context, getVertex(ge1), getVertex(ge2), coedges);
+            auto v1 = getVertex(ge1);
+            auto v2 = getVertex(ge2);
+            edge = new Topo::Edge(m_context, v1, v2, coedges);
 
         }
         else if (topos.size() == 1){
@@ -467,7 +468,9 @@ Topo::Edge* ServiceGeomToTopo::getEdge(Geom::Curve* curve)
             Geom::Vertex* ge1 = vertices.front();
             Geom::Vertex* ge2 = vertices.back();
 
-            Topo::CoEdge* coedge = new Topo::CoEdge(m_context, &emp, getVertex(ge1), getVertex(ge2));
+            auto v1 = getVertex(ge1);
+            auto v2 = getVertex(ge2);
+            Topo::CoEdge* coedge = new Topo::CoEdge(m_context, &emp, v1, v2);
             m_icmd->addTopoInfoEntity(coedge, Internal::InfoCommand::CREATED);
             coedge->setGeomAssociation(curve);
 
